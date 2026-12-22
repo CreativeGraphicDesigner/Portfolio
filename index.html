@@ -428,15 +428,6 @@
       margin-top: 0.15rem;
     }
 
-    .folder-count {
-      font-size: 0.78rem;
-      color: var(--muted-light);
-      margin-top: 0.25rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
     /* ---------- MODAL / LIGHTBOX ---------- */
     .modal {
       position: fixed;
@@ -461,7 +452,7 @@
     .modal-inner {
       background: var(--white);
       border-radius: var(--radius);
-      max-width: 980px;
+      max-width: 1000px;
       width: 100%;
       max-height: 90vh;
       display: flex;
@@ -517,9 +508,10 @@
       overflow-y: auto;
     }
 
+    /* ⭐ 3 COLUMN GRID — ek line me 3 images, fir neeche 3 ⭐ */
     .modal-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
     }
 
@@ -536,6 +528,16 @@
     .modal-gallery img:hover {
       transform: scale(1.03);
       box-shadow: 0 12px 24px -10px rgba(109, 40, 217, 0.35);
+    }
+
+    /* Mobile par 2 columns */
+    @media (max-width: 640px) {
+      .modal-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+      }
+      .modal-body { padding: 1.1rem; }
+      .modal-header { padding: 1rem 1.2rem; }
     }
 
     .modal-empty {
@@ -956,18 +958,26 @@
     });
 
     /* ============================================================
-       FOLDER GALLERY — IMAGES LOAD LOGIC
-       Har folder me 1.jpg, 2.jpg, 3.jpg... etc daalo.
-       Code automatically detect karega jitni images hain (max 20).
+       FOLDER GALLERY — IMAGE LOADING LOGIC
+       Path: Images/<folder>/IMG_4528.JPEG ... IMG_4539.JPEG
+       (Agar naye images add karo to range yahan badha sakte ho)
        ============================================================ */
-    const MAX_IMAGES = 20; // per folder max images to check
+    const IMAGE_CONFIG = {
+      // Accessories: IMG_4528.JPEG se IMG_4539.JPEG tak
+      accessories: { prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' },
+      // Baaki folders ke liye bhi yahi pattern — apne numbers adjust karo
+      food:        { prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' },
+      marketing:   { prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' },
+      skincare:    { prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' },
+      clothing:    { prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' },
+      healthcare:  { prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' }
+    };
 
     const folderModal = document.getElementById('folderModal');
     const modalGallery = document.getElementById('modalGallery');
     const modalTitleText = document.getElementById('modalTitleText');
     const modalClose = document.getElementById('modalClose');
 
-    // helper: test if image exists
     function imageExists(url) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -977,17 +987,19 @@
       });
     }
 
-    // load all images in folder by probing 1.jpg ... 20.jpg
     async function loadFolderImages(folder) {
-      const base = `designs/${folder}/`;
-      const checks = [];
+      const cfg = IMAGE_CONFIG[folder];
+      if (!cfg) return [];
 
-      for (let i = 1; i <= MAX_IMAGES; i++) {
-        checks.push({ index: i, url: `${base}${i}.jpg` });
+      const checks = [];
+      for (let i = cfg.start; i <= cfg.end; i++) {
+        const num = String(i).padStart(4, '0');
+        const url = `Images/${folder}/${cfg.prefix}${num}${cfg.ext}`;
+        checks.push(url);
       }
 
       const results = await Promise.all(
-        checks.map(async (c) => ({ ...c, ok: await imageExists(c.url) }))
+        checks.map(async (url) => ({ url, ok: await imageExists(url) }))
       );
 
       return results.filter((r) => r.ok).map((r) => r.url);
@@ -1010,7 +1022,7 @@
             <div class="modal-empty" style="grid-column: 1 / -1;">
               <i class="fas fa-folder-open"></i>
               Is folder me abhi koi design nahi hai.<br>
-              Add images as: <code>designs/${folder}/1.jpg</code>, <code>2.jpg</code>, etc.
+              Add images as: <code>Images/${folder}/IMG_4528.JPEG</code>, etc.
             </div>
           `;
           return;
@@ -1026,12 +1038,9 @@
       document.body.style.overflow = '';
     }
 
-    // attach click handlers to all folder cards
     document.querySelectorAll('.folder-card').forEach((card) => {
       card.addEventListener('click', () => {
-        const folder = card.dataset.folder;
-        const title = card.dataset.title;
-        openModal(folder, title);
+        openModal(card.dataset.folder, card.dataset.title);
       });
     });
 
