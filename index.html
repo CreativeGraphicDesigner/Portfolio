@@ -958,19 +958,20 @@
     });
 
     /* ============================================================
-       FOLDER GALLERY — IMAGE LOADING LOGIC
-       Path: Images/<folder>/IMG_4528.JPEG ... IMG_4539.JPEG
-       (Agar naye images add karo to range yahan badha sakte ho)
+       FOLDER GALLERY — IMAGE CONFIG
+       ------------------------------------------------------------
+       Accessories : Images/accessories/IMG_4528.JPEG → IMG_4539.JPEG
+       Food        : Images/Food/IMG_4540.JPEG        → IMG_4548.JPEG
+       Baaki folders (marketing, skincare, clothing, healthcare)
+       ke liye jab images daalo to start/end update kar dena.
        ============================================================ */
     const IMAGE_CONFIG = {
-      // Accessories: IMG_4528.JPEG se IMG_4539.JPEG tak
-      accessories: { prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' },
-      // Baaki folders ke liye bhi yahi pattern — apne numbers adjust karo
-      food:        { prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' },
-      marketing:   { prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' },
-      skincare:    { prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' },
-      clothing:    { prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' },
-      healthcare:  { prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' }
+      accessories: { dir: 'Images/accessories', prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' },
+      food:        { dir: 'Images/Food',        prefix: 'IMG_', start: 4540, end: 4548, ext: '.JPEG' },
+      marketing:   { dir: 'Images/marketing',   prefix: 'IMG_', start: 4549, end: 4560, ext: '.JPEG' },
+      skincare:    { dir: 'Images/skincare',    prefix: 'IMG_', start: 4561, end: 4572, ext: '.JPEG' },
+      clothing:    { dir: 'Images/clothing',    prefix: 'IMG_', start: 4573, end: 4584, ext: '.JPEG' },
+      healthcare:  { dir: 'Images/healthcare',  prefix: 'IMG_', start: 4585, end: 4596, ext: '.JPEG' }
     };
 
     const folderModal = document.getElementById('folderModal');
@@ -994,7 +995,7 @@
       const checks = [];
       for (let i = cfg.start; i <= cfg.end; i++) {
         const num = String(i).padStart(4, '0');
-        const url = `Images/${folder}/${cfg.prefix}${num}${cfg.ext}`;
+        const url = `${cfg.dir}/${cfg.prefix}${num}${cfg.ext}`;
         checks.push(url);
       }
 
@@ -1022,7 +1023,7 @@
             <div class="modal-empty" style="grid-column: 1 / -1;">
               <i class="fas fa-folder-open"></i>
               Is folder me abhi koi design nahi hai.<br>
-              Add images as: <code>Images/${folder}/IMG_4528.JPEG</code>, etc.
+              Add images in: <code>Images/${folder}/</code>
             </div>
           `;
           return;
