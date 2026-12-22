@@ -530,7 +530,6 @@
       box-shadow: 0 12px 24px -10px rgba(109, 40, 217, 0.35);
     }
 
-    /* Mobile par 2 columns */
     @media (max-width: 640px) {
       .modal-gallery {
         grid-template-columns: repeat(2, 1fr);
@@ -631,7 +630,6 @@
       .scroll-top { bottom: 20px; right: 20px; width: 44px; height: 44px; }
     }
 
-    /* accessibility: reduce motion */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -647,7 +645,6 @@
 </head>
 <body>
 
-  <!-- Ambient background glow -->
   <div class="bg-glow"></div>
 
   <div class="container">
@@ -824,7 +821,6 @@
 
       <div class="folders-grid reveal-stagger">
 
-        <!-- Folder 1: Accessories -->
         <div class="folder-card" data-folder="accessories" data-title="Accessories Designs">
           <div class="folder-thumb">
             <i class="fas fa-gem placeholder-icon"></i>
@@ -835,7 +831,6 @@
           </div>
         </div>
 
-        <!-- Folder 2: Food -->
         <div class="folder-card" data-folder="food" data-title="Food Designs">
           <div class="folder-thumb">
             <i class="fas fa-utensils placeholder-icon"></i>
@@ -846,7 +841,6 @@
           </div>
         </div>
 
-        <!-- Folder 3: Marketing -->
         <div class="folder-card" data-folder="marketing" data-title="Marketing Designs">
           <div class="folder-thumb">
             <i class="fas fa-bullhorn placeholder-icon"></i>
@@ -857,7 +851,6 @@
           </div>
         </div>
 
-        <!-- Folder 4: Skin Care -->
         <div class="folder-card" data-folder="skincare" data-title="Skin Care Designs">
           <div class="folder-thumb">
             <i class="fas fa-spa placeholder-icon"></i>
@@ -868,7 +861,6 @@
           </div>
         </div>
 
-        <!-- Folder 5: Clothing -->
         <div class="folder-card" data-folder="clothing" data-title="Clothing Designs">
           <div class="folder-thumb">
             <i class="fas fa-tshirt placeholder-icon"></i>
@@ -879,7 +871,6 @@
           </div>
         </div>
 
-        <!-- Folder 6: Health Care -->
         <div class="folder-card" data-folder="healthcare" data-title="Health Care Designs">
           <div class="folder-thumb">
             <i class="fas fa-heartbeat placeholder-icon"></i>
@@ -909,12 +900,10 @@
 
   </div>
 
-  <!-- Scroll to top button -->
   <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
     <i class="fas fa-arrow-up"></i>
   </button>
 
-  <!-- ============ MODAL / GALLERY ============ -->
   <div class="modal" id="folderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-inner">
       <div class="modal-header">
@@ -958,20 +947,73 @@
     });
 
     /* ============================================================
-       FOLDER GALLERY — IMAGE CONFIG
+       FOLDER IMAGE LISTS (exact filenames from GitHub)
        ------------------------------------------------------------
-       Accessories : Images/accessories/IMG_4528.JPEG → IMG_4539.JPEG
-       Food        : Images/Food/IMG_4540.JPEG        → IMG_4548.JPEG
-       Baaki folders (marketing, skincare, clothing, healthcare)
-       ke liye jab images daalo to start/end update kar dena.
+       - GitHub folder names case-sensitive hain
+       - Skin care me beech me kuch numbers missing hain,
+         isliye direct filename list rakhi hai
        ============================================================ */
-    const IMAGE_CONFIG = {
-      accessories: { dir: 'Images/accessories', prefix: 'IMG_', start: 4528, end: 4539, ext: '.JPEG' },
-      food:        { dir: 'Images/Food',        prefix: 'IMG_', start: 4540, end: 4548, ext: '.JPEG' },
-      marketing:   { dir: 'Images/marketing',   prefix: 'IMG_', start: 4549, end: 4560, ext: '.JPEG' },
-      skincare:    { dir: 'Images/skincare',    prefix: 'IMG_', start: 4561, end: 4572, ext: '.JPEG' },
-      clothing:    { dir: 'Images/clothing',    prefix: 'IMG_', start: 4573, end: 4584, ext: '.JPEG' },
-      healthcare:  { dir: 'Images/healthcare',  prefix: 'IMG_', start: 4585, end: 4596, ext: '.JPEG' }
+    const IMAGE_MAP = {
+      accessories: [
+        'Images/accessories/IMG_4528.JPEG',
+        'Images/accessories/IMG_4529.JPEG',
+        'Images/accessories/IMG_4530.JPEG',
+        'Images/accessories/IMG_4531.JPEG',
+        'Images/accessories/IMG_4532.JPEG',
+        'Images/accessories/IMG_4533.JPEG',
+        'Images/accessories/IMG_4534.JPEG',
+        'Images/accessories/IMG_4535.JPEG',
+        'Images/accessories/IMG_4536.JPEG',
+        'Images/accessories/IMG_4537.JPEG',
+        'Images/accessories/IMG_4538.JPEG',
+        'Images/accessories/IMG_4539.JPEG'
+      ],
+      food: [
+        'Images/Food/IMG_4540.JPEG',
+        'Images/Food/IMG_4541.JPEG',
+        'Images/Food/IMG_4542.JPEG',
+        'Images/Food/IMG_4543.JPEG',
+        'Images/Food/IMG_4544.JPEG',
+        'Images/Food/IMG_4545.JPEG',
+        'Images/Food/IMG_4546.JPEG',
+        'Images/Food/IMG_4547.JPEG',
+        'Images/Food/IMG_4548.JPEG'
+      ],
+      marketing: [
+        'Images/Marketing/IMG_4549.JPEG',
+        'Images/Marketing/IMG_4550.JPEG',
+        'Images/Marketing/IMG_4551.JPEG',
+        'Images/Marketing/IMG_4552.JPEG',
+        'Images/Marketing/IMG_4553.JPEG',
+        'Images/Marketing/IMG_4554.JPEG',
+        'Images/Marketing/IMG_4555.JPEG'
+      ],
+      skincare: [
+        'Images/Skin care/IMG_4557.JPEG',
+        'Images/Skin care/IMG_4558.JPEG',
+        'Images/Skin care/IMG_4560.JPEG',
+        'Images/Skin care/IMG_4561.JPEG',
+        'Images/Skin care/IMG_4564.JPEG',
+        'Images/Skin care/IMG_4566.JPEG',
+        'Images/Skin care/IMG_4567.JPEG',
+        'Images/Skin care/IMG_4571.JPEG',
+        'Images/Skin care/IMG_4572.JPEG',
+        'Images/Skin care/IMG_4573.JPEG',
+        'Images/Skin care/IMG_4574.JPEG',
+        'Images/Skin care/IMG_4575.JPEG'
+      ],
+      clothing: [
+        'Images/Clothing/IMG_4577.JPEG',
+        'Images/Clothing/IMG_4578.JPEG',
+        'Images/Clothing/IMG_4579.JPEG'
+      ],
+      healthcare: [
+        'Images/Healthcare/IMG_4580.JPEG',
+        'Images/Healthcare/IMG_4581.JPEG',
+        'Images/Healthcare/IMG_4582.JPEG',
+        'Images/Healthcare/IMG_4583.JPEG',
+        'Images/Healthcare/IMG_4584.JPEG'
+      ]
     };
 
     const folderModal = document.getElementById('folderModal');
@@ -979,59 +1021,25 @@
     const modalTitleText = document.getElementById('modalTitleText');
     const modalClose = document.getElementById('modalClose');
 
-    function imageExists(url) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(true);
-        img.onerror = () => resolve(false);
-        img.src = url;
-      });
-    }
-
-    async function loadFolderImages(folder) {
-      const cfg = IMAGE_CONFIG[folder];
-      if (!cfg) return [];
-
-      const checks = [];
-      for (let i = cfg.start; i <= cfg.end; i++) {
-        const num = String(i).padStart(4, '0');
-        const url = `${cfg.dir}/${cfg.prefix}${num}${cfg.ext}`;
-        checks.push(url);
-      }
-
-      const results = await Promise.all(
-        checks.map(async (url) => ({ url, ok: await imageExists(url) }))
-      );
-
-      return results.filter((r) => r.ok).map((r) => r.url);
-    }
-
     function openModal(folder, title) {
       modalTitleText.textContent = title;
-      modalGallery.innerHTML = `
-        <div class="modal-empty" style="grid-column: 1 / -1;">
-          <i class="fas fa-spinner fa-spin"></i>
-          Loading designs...
-        </div>
-      `;
-      folderModal.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      const urls = IMAGE_MAP[folder] || [];
 
-      loadFolderImages(folder).then((urls) => {
-        if (urls.length === 0) {
-          modalGallery.innerHTML = `
-            <div class="modal-empty" style="grid-column: 1 / -1;">
-              <i class="fas fa-folder-open"></i>
-              Is folder me abhi koi design nahi hai.<br>
-              Add images in: <code>Images/${folder}/</code>
-            </div>
-          `;
-          return;
-        }
+      if (urls.length === 0) {
+        modalGallery.innerHTML = `
+          <div class="modal-empty" style="grid-column: 1 / -1;">
+            <i class="fas fa-folder-open"></i>
+            Is folder me abhi koi design nahi hai.
+          </div>
+        `;
+      } else {
         modalGallery.innerHTML = urls.map((url) => (
           `<img src="${url}" alt="${title} design" loading="lazy">`
         )).join('');
-      });
+      }
+
+      folderModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeModal() {
@@ -1053,7 +1061,6 @@
       if (e.key === 'Escape' && folderModal.classList.contains('open')) closeModal();
     });
 
-    /* ---------- FOLDER CARD TAP FEEDBACK ---------- */
     document.querySelectorAll('.folder-card').forEach((card) => {
       card.addEventListener('click', () => {
         card.style.transform = 'scale(0.98)';
